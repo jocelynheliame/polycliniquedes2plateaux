@@ -1,0 +1,464 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Tokens de direction artistique — docs/design-system.md (v3.1)
+   v3.1 : style « panneaux doux » inspiré de la référence Dribbble choisie
+   par Heliame (fond clair, grands panneaux arrondis, pilules sauge).
+   Changer ces valeurs restyle tout le site sans toucher aux composants.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-brand-logo: #009ba9;
+  --color-brand-action: #087f86;
+  --color-brand-deep: #073d40;
+  --color-brand-logo-gray: #c6c6c6;
+  --color-ink: #153638;
+  --color-muted: #566a68;
+  --color-line: #d5deda;
+  --color-emergency: #a63832;
+  --color-emergency-soft: #f8ede9;
+  --color-focus: #d5aa64;
+
+  /* Surfaces douces */
+  --color-page: #e8eeec;
+  --color-panel: #ffffff;
+  --color-mint: #d3e8db;
+  --color-mist: #e0e6e8;
+  --color-peach: #f5e4d2;
+  --color-sky: #d9e7ee;
+  --color-sage-btn: #c7e3d0;
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --radius-pill: 999px;
+  --radius-panel: 28px;
+  --radius-tile: 24px;
+  --shadow-soft: 0 16px 48px rgb(7 61 64 / 8%);
+}
+
+:root {
+  --gutter: 12px;
+  --section-y: 56px;
+}
+@media (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+    --section-y: 80px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 32px;
+    --section-y: 104px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 144px;
+}
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+@media (min-width: 1024px) {
+  body {
+    font-size: 17px;
+  }
+}
+::selection {
+  background: var(--color-sage-btn);
+  color: var(--color-brand-deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-action);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-focus);
+}
+
+.container-page {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section-y {
+  padding-block: var(--section-y);
+}
+.panel {
+  background: var(--color-panel);
+  border-radius: 24px;
+}
+@media (min-width: 1024px) {
+  .panel {
+    border-radius: 36px;
+  }
+}
+
+@layer components {
+/* Pages intérieures : règles locales, sans effet sur l'accueil. */
+.inner-page main {
+  --gutter: 20px;
+}
+.inner-page main .container-page {
+  max-width: 1320px !important;
+}
+.inner-page main .h2 {
+  font-size: clamp(2.125rem, 4.2vw + 0.8rem, 3.75rem);
+}
+.inner-page .contact-detail-row {
+  display: grid;
+  gap: 8px;
+  padding-block: 22px;
+}
+.inner-page .contact-detail-row dt {
+  font-weight: 700;
+}
+.inner-page .contact-text-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.inner-page .contact-text-link:hover {
+  color: var(--color-brand-deep);
+}
+.inner-page .contact-field {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid var(--color-muted);
+  border-radius: 12px;
+  background: var(--color-panel);
+  color: var(--color-ink);
+  padding: 12px 14px;
+  font: inherit;
+  scroll-margin-block: 160px 32px;
+}
+.inner-page .contact-field[aria-invalid="true"] {
+  border: 2px solid var(--color-brand-deep);
+}
+@media (min-width: 768px) {
+  .inner-page main {
+    --gutter: 32px;
+  }
+  .inner-page .contact-detail-row {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+@media (min-width: 1024px) {
+  .inner-page main {
+    --gutter: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.inner-page) {
+    scroll-behavior: auto !important;
+  }
+  .inner-page *, .inner-page *::before, .inner-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Typographie : Manrope léger, titres resserrés */
+.display {
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-size: clamp(2.6rem, 6vw + 0.6rem, 5.5rem);
+  text-wrap: balance;
+}
+.h2 {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  font-size: clamp(2rem, 4.2vw + 0.8rem, 3.75rem);
+  text-wrap: balance;
+}
+.h3 {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  font-size: clamp(1.35rem, 1.6vw + 0.9rem, 1.9rem);
+}
+
+/* Boutons « pilule » */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 1.5px solid transparent;
+  transition:
+    transform 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn-primary {
+  background: var(--color-sage-btn);
+  color: var(--color-brand-deep);
+}
+.btn-primary:hover {
+  background: var(--color-brand-deep);
+  color: #fff;
+}
+.btn-secondary {
+  border-color: var(--color-brand-deep);
+  color: var(--color-brand-deep);
+}
+.btn-secondary:hover {
+  background: var(--color-brand-deep);
+  color: #fff;
+}
+.btn-emergency {
+  background: var(--color-emergency);
+  color: #fff;
+}
+.btn-emergency:hover {
+  background: #8c2c27;
+}
+.btn-dark {
+  background: var(--color-brand-deep);
+  color: #fff;
+}
+.btn-dark:hover {
+  background: var(--color-brand-action);
+}
+.btn-light-outline {
+  border-color: rgb(255 255 255 / 0.55);
+  color: #fff;
+}
+.btn-light-outline:hover {
+  background: #fff;
+  color: var(--color-brand-deep);
+}
+
+/* Changement d'onglet : apparition douce */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.panel-in {
+  animation: panel-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel-in {
+    animation: none;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Rideau d'intro : filet de sécurité, il se masque seul si JavaScript ne prend pas la main */
+@keyframes intro-fallback {
+  to {
+    opacity: 0;
+  }
+}
+.intro-curtain {
+  animation: intro-fallback 0.01s linear 3s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-curtain {
+    display: none !important;
+  }
+}
+
+/* Accroche géante */
+.statement-text {
+  color: var(--color-brand-deep);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  font-size: clamp(2.5rem, 10vw, 8.5rem);
+}
+
+/* Hero de l'accueil (desktop) : carte à droite découpée dans une image plein cadre.
+   Motion.tsx l'ouvre jusqu'au plein écran au défilement. */
+@media (min-width: 1024px) {
+  .hero-frame {
+    clip-path: inset(144px var(--gutter) var(--gutter) 59% round 32px);
+  }
+  .hero-shift {
+    /* 29,5 % : centre le sujet dans la carte ; 8 % : descend l'image pour que la tête ne soit pas coupée par le haut de la carte. */
+    transform: translate(29.5%, 8%);
+  }
+}
+
+/* Feuille de contenu qui glisse sur la Hero */
+.sheet {
+  box-shadow: 0 -30px 60px rgb(4 40 42 / 0.28);
+}
+
+/* Soulignement animé des liens de navigation */
+.link-underline {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1.5px;
+  transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1.5px;
+}
+
+/* Carte : teinte adoucie pour s'accorder à la palette */
+.map-frame {
+  filter: grayscale(0.25) saturate(0.9) contrast(1.02);
+}
+
+/* Les boutons magnétiques sont déplacés par GSAP : pas de transition CSS sur transform */
+[data-magnetic] {
+  transition-property: background-color, color, border-color;
+}
+
+details[open] .faq-answer {
+  animation: panel-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details[open] .faq-answer {
+    animation: none;
+  }
+}
+
+/* Bouton rond avec flèche */
+.arrow-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-line);
+  color: var(--color-brand-deep);
+  flex-shrink: 0;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s ease;
+}
+.group:hover .arrow-btn {
+  background: var(--color-brand-deep);
+  border-color: var(--color-brand-deep);
+  color: #fff;
+  transform: translateX(3px);
+}
+
+/* Bandeau défilant des assurances */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+  .marquee-dup {
+    display: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Lignes géantes qui glissent au défilement */
+.drift-line {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  color: #b6c9c4;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  font-size: clamp(3rem, 12vw, 10rem);
+}
+
+/* Emplacements d'images à fournir */
+.image-slot {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgb(0 155 169 / 0.45), transparent 60%),
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.05) 0 1px,
+      transparent 1px 84px
+    ),
+    #0b5257;
+}
+}
+
+/* Parcours horizontal : Motion.tsx ajoute .is-hscroll sur desktop quand le mouvement
+   est autorisé. Sans JavaScript ou en mouvement réduit, les panneaux restent empilés.
+   Hors calque exprès : ces règles doivent l'emporter sur les utilitaires de mise en page. */
+.is-hscroll {
+  display: flex;
+  align-items: center;
+  height: 100svh;
+  padding: 0;
+  overflow: hidden;
+}
+.is-hscroll [data-hscroll-track] {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  gap: 16px;
+  padding: 132px var(--gutter) 0;
+}
+.is-hscroll [data-hscroll-panel] {
+  flex: none;
+  width: var(--panel-w, 36vw);
+  height: min(64svh, 600px);
+  min-height: 0;
+}
