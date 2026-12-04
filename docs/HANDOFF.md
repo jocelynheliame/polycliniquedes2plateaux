@@ -4,6 +4,12 @@
 
 ## Journal des interventions (plus récent en haut)
 
+### 04/12/2026 — Claude : page « non construite »
+- **Demande d'Heliame :** toute page manquante affiche « Cette page n'a pas été construite… » avec contact WhatsApp, e-mail et LinkedIn.
+- **Fait :** `src/app/not-found.tsx` (404 de toute adresse inconnue, Header commun) ; `developer.email` et `developer.linkedin` dans `site.ts`. Aucun lien interne mort trouvé (menu, boutons, pied de page).
+- **Contrôles :** lint, build, `scripts/check-quality.mjs` OK ; 404 à 375/768/1024/1440, avec et sans JavaScript, mouvement réduit, clavier.
+- **Envoi :** commit et envoi sur GitHub (`main`) à la demande d'Heliame le 04/12/2026. Question ouverte : les 4 liens de La clinique vers l'ancien site officiel.
+
 ### 18/11/2026 — Claude : nettoyage des captures et des scripts anciens
 - **Supprimés (accord d'Heliame) :** `screenshots/images-v2/`, `contact-v1/`, `la-clinique-v1/`, `audit-accueil/`, `contact-production/`, les rapports Lighthouse bruts (`*.html`, `*.json` hors `invalides/`), `_archives/` (ancienne accueil), et les scripts `capture-images-v2.mjs`, `prepare-images-v2.mjs`, `check-contact-v1.mjs`.
 - **Conservé :** `screenshots/lighthouse/RAPPORT.md`, `screenshots/lighthouse/invalides/`, `screenshots/*-verification.json`. Le dossier `screenshots/` est exclu de Git (`.gitignore`), sauf `lighthouse/RAPPORT.md`.

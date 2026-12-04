@@ -131,6 +131,8 @@ export type Photo = {
 export const developer = {
   name: "Heliame Jocelyn",
   whatsapp: "https://wa.me/message/XKHPMTX2PHP2K1",
+  email: "contact@heliamejocelyn.com",
+  linkedin: "https://www.linkedin.com/in/jocelynheliame/",
 } as const;
 
 export const photos = {

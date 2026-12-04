@@ -25,6 +25,9 @@ Rien d'obligatoire : le site est une démonstration fictive, prête à être mon
 
 ## 3- Terminé
 
+### 04/12/2026 — Page « non construite » (Claude)
+- [x] Page 404 avec contact WhatsApp, e-mail et LinkedIn ; envoyée sur GitHub à la demande d'Heliame
+
 ### 18/11/2026 — Audit du code, tests, favicon (Claude)
 - [x] Favicon, icône Apple et `icon.png` : symbole du logo ; pastille « N » de Next.js masquée (`devIndicators: false`)
 - [x] Code nettoyé : CSS mort retiré, `SkipLink` factorisé, README réécrit, `.gitignore` OK, aucun `any`, `console`, `eslint-disable` ni `<img>` brut
