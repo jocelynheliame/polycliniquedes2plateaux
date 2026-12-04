@@ -4,6 +4,30 @@
 
 ## Journal des interventions (plus récent en haut)
 
+### 04/12/2026 — Claude : envoi sur GitHub
+- **À la demande d'Heliame :** commit et envoi sur `main` des quatre interventions ci-dessous (liens, portrait, e-mail, appel) ; les mentions « Non commité » sont dépassées.
+- **Contrôles avant envoi :** lint, build de production, `scripts/check-quality.mjs` `passed`. Lighthouse non relancé.
+
+### 04/12/2026 — Claude : bouton Appeler sur la page « non construite »
+- **Demande d'Heliame :** ajouter l'appel, avec son numéro fourni dans la session.
+- **Fait :** `developer.phone` dans `site.ts` ; bouton « Appeler » (`tel:`) et numéro affiché en clair dans `not-found.tsx`. Non commité.
+
+### 04/12/2026 — Claude : lien E-mail de la page « non construite »
+- **Signalé par Heliame :** le bouton E-mail n'ouvre pas l'application de messagerie. Le lien `mailto:` est correct ; sur son Mac, `mailto` est attribué au navigateur Dia.
+- **Fait :** adresse e-mail affichée en clair sous les boutons (copiable en un clic), pour les visiteurs sans application de messagerie. Non commité.
+
+### 04/12/2026 — Claude : portrait d'Heliame sur la page « non construite »
+- **Demande d'Heliame :** « Vous avez un projet ? Contactez-moi » avec sa photo à droite (dessous sur mobile).
+- **Fait :** `not-found.tsx` en deux colonnes ; `public/images/developpeur.webp` (900 px, métadonnées retirées) tirée de « Photo de profil - HELIAME JOCELYN » dans son Google Drive, avec son accord ; `developer.photo` dans `site.ts`.
+- **Contrôles :** lint et typage OK ; rendu vérifié à 1440 et 375 px. Build de production non relancé. Non commité.
+
+### 04/12/2026 — Claude : liens externes vers la page « non construite »
+- **Demande d'Heliame :** les liens vers une page non construite doivent mener à la page « non construite ».
+- **Fait :** nouvelle route `/page-non-construite` (réutilise `not-found.tsx`) ; `notBuilt` dans `site.ts` pour les boutons Rendez-vous, Facebook, Instagram, TikTok et les 4 liens de La clinique vers l'ancien site officiel (question ouverte ci-dessous : réglée). Ces liens s'ouvrent dans le même onglet (`next/link`).
+- **Inchangés :** téléphones, e-mail de la clinique, itinéraire et carte Google Maps, WhatsApp / e-mail / LinkedIn du développeur.
+- **Contrôles :** lint, build, `scripts/check-quality.mjs` `passed` ; clics vérifiés dans le navigateur, console sans erreur. Lighthouse non relancé.
+- **Non commité.**
+
 ### 04/12/2026 — Claude : page « non construite »
 - **Demande d'Heliame :** toute page manquante affiche « Cette page n'a pas été construite… » avec contact WhatsApp, e-mail et LinkedIn.
 - **Fait :** `src/app/not-found.tsx` (404 de toute adresse inconnue, Header commun) ; `developer.email` et `developer.linkedin` dans `site.ts`. Aucun lien interne mort trouvé (menu, boutons, pied de page).

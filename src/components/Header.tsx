@@ -55,15 +55,12 @@ export default function Header({ activeHref }: { activeHref?: string }) {
               <a href={tel(clinic.phones.main)} className="btn btn-secondary !min-h-[48px]">
                 Appeler
               </a>
-              <a
+              <Link
                 href={clinic.appointmentUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="btn btn-primary !min-h-[48px]"
               >
                 Rendez-vous
-                <span className="sr-only"> (nouvel onglet)</span>
-              </a>
+              </Link>
             </div>
 
             <button
@@ -107,10 +104,9 @@ export default function Header({ activeHref }: { activeHref?: string }) {
                 <a href={tel(clinic.phones.main)} className="btn btn-secondary">
                   Appeler
                 </a>
-                <a href={clinic.appointmentUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                <Link href={clinic.appointmentUrl} onClick={() => setOpen(false)} className="btn btn-primary">
                   Rendez-vous
-                  <span className="sr-only"> (nouvel onglet)</span>
-                </a>
+                </Link>
               </div>
               <a
                 href={tel(clinic.phones.emergency)}

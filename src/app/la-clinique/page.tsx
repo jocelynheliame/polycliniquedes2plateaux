@@ -71,7 +71,7 @@ export default function ClinicPage() {
                 <div className="mt-8 space-y-6 text-[18px] leading-relaxed text-ink lg:text-[20px]" data-stagger>
                   {profile.manager.message.map((p) => <p key={p}>{p}</p>)}
                 </div>
-                <a href={profile.manager.source} target="_blank" rel="noopener noreferrer" className="contact-text-link mt-3 inline-flex min-h-11 items-center">Lire le message original<span className="sr-only"> (nouvel onglet)</span></a>
+                <Link href={profile.manager.source} className="contact-text-link mt-3 inline-flex min-h-11 items-center">Lire le message original</Link>
               </div>
             </div>
           </section>
@@ -87,7 +87,7 @@ export default function ClinicPage() {
               <li data-hscroll-panel style={{ "--panel-w": "30vw" } as CSSProperties} className="flex flex-col justify-between gap-8 py-6 md:col-span-2 lg:pr-10">
                 <h2 id="values-title" className="h2">Les valeurs<br />qui nous réunissent.</h2>
                 <div>
-                  <a href={profile.valuesSource} target="_blank" rel="noopener noreferrer" className="contact-text-link mt-3 inline-flex min-h-11 items-center">Mission, vision et valeurs<span className="sr-only"> (nouvel onglet)</span></a>
+                  <Link href={profile.valuesSource} className="contact-text-link mt-3 inline-flex min-h-11 items-center">Mission, vision et valeurs</Link>
                 </div>
               </li>
               {firstValues.map((value, i) => (
@@ -118,7 +118,7 @@ export default function ClinicPage() {
                   </div>
                 ))}
               </dl>
-              <a href={profile.leadershipSource} target="_blank" rel="noopener noreferrer" className="contact-text-link mt-6 inline-flex min-h-11 items-center">Voir toute l’équipe<span className="sr-only"> (nouvel onglet)</span></a>
+              <Link href={profile.leadershipSource} className="contact-text-link mt-6 inline-flex min-h-11 items-center">Voir toute l’équipe</Link>
             </div>
           </section>
 
@@ -128,7 +128,7 @@ export default function ClinicPage() {
               <div className="lg:sticky lg:top-36 lg:self-start">
                 <h2 id="quality-title" className="h2" data-split>La qualité,<br />une démarche collective.</h2>
                 <p className="mt-5 max-w-md text-muted" data-reveal>Les axes et objectifs ci-dessous expriment une politique, sans constituer une certification.</p>
-                <a href={profile.quality.source} target="_blank" rel="noopener noreferrer" className="contact-text-link mt-4 inline-flex min-h-11 items-center">Consulter la politique qualité<span className="sr-only"> (nouvel onglet)</span></a>
+                <Link href={profile.quality.source} className="contact-text-link mt-4 inline-flex min-h-11 items-center">Consulter la politique qualité</Link>
               </div>
               <div>
                 <h3 className="sr-only">Les axes annoncés</h3>

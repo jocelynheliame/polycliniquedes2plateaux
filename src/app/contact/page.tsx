@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import SkipLink from "@/components/SkipLink";
@@ -102,7 +103,7 @@ export default function ContactPage() {
           <section aria-labelledby="contact-appointment" className="container-page mt-3 lg:mt-4">
             <div data-rise className="flex flex-col gap-7 rounded-[24px] bg-mint p-6 py-9 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-14 lg:rounded-[36px] lg:p-12">
               <div><h2 id="contact-appointment" className="h3">Vous souhaitez prendre rendez-vous ?</h2><p className="mt-3 max-w-xl text-brand-deep">Accédez à la plateforme de réservation de la clinique.</p></div>
-              <a data-magnetic href={clinic.appointmentUrl} target="_blank" rel="noopener noreferrer" className="btn btn-dark shrink-0">Prendre rendez-vous<span className="sr-only"> (nouvel onglet)</span><span aria-hidden="true">↗</span></a>
+              <Link data-magnetic href={clinic.appointmentUrl} className="btn btn-dark shrink-0">Prendre rendez-vous</Link>
             </div>
           </section>
 

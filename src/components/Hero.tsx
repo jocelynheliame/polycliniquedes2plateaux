@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { clinic, photos, tel } from "@/content/site";
 import OpenNow from "./OpenNow";
 import Photo from "./Photo";
@@ -56,16 +57,13 @@ export default function Hero() {
             {clinic.group}. Urgences, consultations et 28 spécialités à Deux-Plateaux, Cocody.
           </p>
           <div data-hero-fade className="mt-7 flex flex-col gap-3 sm:flex-row lg:mt-9">
-            <a
+            <Link
               data-magnetic
               href={clinic.appointmentUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               className="btn btn-primary"
             >
               Prendre rendez-vous
-              <span className="sr-only"> (nouvel onglet)</span>
-            </a>
+            </Link>
             <a data-magnetic href={tel(clinic.phones.emergency)} className="btn btn-emergency">
               Urgences 24h/24
             </a>

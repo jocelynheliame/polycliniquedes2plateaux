@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { gsap } from "gsap";
 import { clinic, services, tel } from "@/content/site";
@@ -161,16 +162,13 @@ export default function Specialties() {
               </p>
             </div>
             <div>
-              <a
+              <Link
                 data-magnetic
                 href={clinic.appointmentUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="btn btn-dark w-full sm:w-auto"
               >
                 Prendre rendez-vous
-                <span className="sr-only"> (nouvel onglet)</span>
-              </a>
+              </Link>
             </div>
           </div>
 

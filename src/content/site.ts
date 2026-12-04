@@ -9,6 +9,9 @@
  * de tarif, de médecin ou de délai.
  */
 
+/** Destination de tous les liens vers une page que la démonstration ne contient pas. */
+export const notBuilt = "/page-non-construite";
+
 export const clinic = {
   name: "Polyclinique des II Plateaux",
   group: "Groupe Novamed",
@@ -33,13 +36,12 @@ export const clinic = {
     "https://www.google.com/maps/search/?api=1&query=Polyclinique+des+II+Plateaux+Boulevard+Latrille+Abidjan",
   mapsEmbed:
     "https://maps.google.com/maps?q=Polyclinique%20des%20II%20Plateaux%2C%20Boulevard%20Latrille%2C%20Cocody%2C%20Abidjan&z=16&output=embed",
-  // Plateforme de réservation utilisée par le site officiel.
-  appointmentUrl: "https://afridoctor.com/profile/providergroup/QLKvqztJsJmAbDg3i",
+  appointmentUrl: notBuilt,
   officialSite: "https://polyclinique2plateaux.com/",
   social: [
-    { label: "Facebook", href: "https://www.facebook.com/polycliniquedes2plateaux" },
-    { label: "Instagram", href: "https://www.instagram.com/polyclinique_des_2plateaux/" },
-    { label: "TikTok", href: "https://www.tiktok.com/@polycliniquedes2plateaux" },
+    { label: "Facebook", href: notBuilt },
+    { label: "Instagram", href: notBuilt },
+    { label: "TikTok", href: notBuilt },
   ],
 } as const;
 
@@ -61,7 +63,7 @@ export const clinicProfile = {
       "Dans son message, le gérant présente une ambition : développer une offre de soins moderne et attentive aux besoins de la population.",
       "Il souligne le rôle des équipes pluridisciplinaires, de la formation et de l’amélioration des pratiques. L’écoute, le respect et l’attention portée à chaque patient accompagnent cette démarche.",
     ],
-    source: "https://polyclinique2plateaux.com/mot-du-gerant/",
+    source: notBuilt,
   },
   mission: "Proposer des soins sûrs et adaptés à chaque patient, grâce au travail et à l’engagement des équipes.",
   vision: "Le groupe exprime l’ambition de devenir une référence médicale en Afrique de l’Ouest, avec une gouvernance responsable.",
@@ -71,7 +73,7 @@ export const clinicProfile = {
     { name: "Intégrité", description: "Agir avec éthique, prendre des décisions transparentes et traiter chacun avec équité." },
     { name: "Engagement", description: "Soutenir les équipes par une gouvernance responsable, la formation et de meilleures conditions de travail." },
   ],
-  valuesSource: "https://polyclinique2plateaux.com/mission-valeurs/",
+  valuesSource: notBuilt,
   leadership: [
     { name: "Dr Boris Paul-Émile", role: "Gérant" },
     { name: "M. Léon MESSOU", role: "Directeur des Opérations" },
@@ -83,7 +85,7 @@ export const clinicProfile = {
     { name: "Mme Aya Florence KOUAME Epse KOFFI", role: "Responsable Facturation" },
     { name: "Mme Sonia AYEMOU", role: "Responsable Achats & Moyens Généraux" },
   ],
-  leadershipSource: "https://polyclinique2plateaux.com/equipe-dirigeante/",
+  leadershipSource: notBuilt,
   quality: {
     axes: [
       { name: "Patient", description: "Personnaliser l’accompagnement et respecter la personne soignée." },
@@ -100,7 +102,7 @@ export const clinicProfile = {
       "Encourager la confiance et le travail en commun.",
       "Intégrer les déchets et les consommations d’énergie à une démarche écoresponsable.",
     ],
-    source: "https://polyclinique2plateaux.com/politique-qualite/",
+    source: notBuilt,
   },
 };
 
@@ -132,7 +134,10 @@ export const developer = {
   name: "Heliame Jocelyn",
   whatsapp: "https://wa.me/message/XKHPMTX2PHP2K1",
   email: "contact@heliamejocelyn.com",
+  phone: "+225 07 57 02 77 58",
   linkedin: "https://www.linkedin.com/in/jocelynheliame/",
+  /** Chemin sous public/, par ex. "/images/developpeur.jpg". Vide : emplacement signalé. */
+  photo: "/images/developpeur.webp" as string,
 } as const;
 
 export const photos = {

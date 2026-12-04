@@ -13,16 +13,13 @@ export default function Footer({ activeHref }: { activeHref?: string }) {
               Une question, un rendez-vous&nbsp;? <span className="text-sage-btn">Nous sommes là, jour et nuit.</span>
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row" data-reveal>
-              <a
+              <Link
                 data-magnetic
                 href={clinic.appointmentUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="btn btn-primary"
               >
                 Prendre rendez-vous
-                <span className="sr-only"> (nouvel onglet)</span>
-              </a>
+              </Link>
               <a data-magnetic href={tel(clinic.phones.main)} className="btn btn-light-outline">
                 Appeler le {clinic.phones.main}
               </a>
@@ -84,15 +81,12 @@ export default function Footer({ activeHref }: { activeHref?: string }) {
             <ul>
               {clinic.social.map((s) => (
                 <li key={s.label}>
-                  <a
+                  <Link
                     href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center hover:underline"
                   >
                     {s.label}
-                    <span className="sr-only"> (nouvel onglet)</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
