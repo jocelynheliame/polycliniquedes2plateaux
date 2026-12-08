@@ -128,6 +128,7 @@ export const developer = {
     { label: "Facebook", href: "https://www.facebook.com/heliame.jocelyn.off" },
     { label: "Instagram", href: "https://www.instagram.com/heliame.jocelyn/" },
     { label: "TikTok", href: "https://www.tiktok.com/@heliame.jocelyn" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/jocelynheliame/" },
   ],
   /** Chemin sous public/, par ex. "/images/developpeur.jpg". Vide : emplacement signalé. */
   photo: "/images/developpeur.webp" as string,
