@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { clinic, photos, tel } from "@/content/site";
+import { clinic, developer, photos } from "@/content/site";
 import OpenNow from "./OpenNow";
 import Photo from "./Photo";
 
@@ -64,15 +64,12 @@ export default function Hero() {
             >
               Prendre rendez-vous
             </Link>
-            <a data-magnetic href={tel(clinic.phones.emergency)} className="btn btn-emergency">
-              Urgences 24h/24
+            <a data-magnetic href={developer.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-light-outline">
+              Écrire au créateur
             </a>
           </div>
           <p data-hero-fade className="mt-5 text-[13px] text-white/70">
-            Ligne des urgences :{" "}
-            <a href={tel(clinic.phones.emergency)} className="font-bold text-white underline-offset-4 hover:underline">
-              {clinic.phones.emergency}
-            </a>
+            Aucun rendez-vous ni contact médical via cette démo.
           </p>
         </div>
       </div>

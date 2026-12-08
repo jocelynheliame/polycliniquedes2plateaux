@@ -3,20 +3,12 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { gsap } from "gsap";
-import { clinic, services, tel } from "@/content/site";
+import { clinic, services } from "@/content/site";
 import ImageSlot from "./ImageSlot";
 import Photo from "./Photo";
 
 const emergency = services.find((s) => s.name === "Urgences")!;
 const list = services.filter((s) => s.name !== "Urgences");
-
-function Arrow() {
-  return (
-    <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
 
 function Visual({ index }: { index: number }) {
   const s = list[index];
@@ -99,10 +91,7 @@ export default function Specialties() {
               Ouvert {clinic.hours} · Chef de service : {emergency.head}
             </span>
           </div>
-          <a href={tel(clinic.phones.emergency)} className="btn btn-emergency group">
-            Appeler le {clinic.phones.emergency}
-            <Arrow />
-          </a>
+          <p className="text-sm font-semibold">Aucun appel d’urgence via cette démo.</p>
         </div>
 
         {/* Mobile : le détail du service en haut, les onglets dessous (on change de service sans remonter). */}

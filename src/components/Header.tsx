@@ -52,8 +52,8 @@ export default function Header({ activeHref }: { activeHref?: string }) {
             </nav>
 
             <div className="hidden items-center gap-2.5 whitespace-nowrap lg:flex">
-              <a href={tel(clinic.phones.main)} className="btn btn-secondary !min-h-[48px]">
-                Appeler
+              <a href={tel(developer.phone)} className="btn btn-secondary !min-h-[48px]">
+                Appeler le créateur
               </a>
               <Link
                 href={clinic.appointmentUrl}
@@ -101,19 +101,13 @@ export default function Header({ activeHref }: { activeHref?: string }) {
                 ))}
               </ul>
               <div className="mt-4 grid grid-cols-2 gap-3">
-                <a href={tel(clinic.phones.main)} className="btn btn-secondary">
-                  Appeler
+                <a href={tel(developer.phone)} className="btn btn-secondary">
+                  Appeler le créateur
                 </a>
                 <Link href={clinic.appointmentUrl} onClick={() => setOpen(false)} className="btn btn-primary">
                   Rendez-vous
                 </Link>
               </div>
-              <a
-                href={tel(clinic.phones.emergency)}
-                className="btn btn-emergency mt-3 w-full"
-              >
-                Urgences : {clinic.phones.emergency}
-              </a>
             </nav>
           </div>
         </div>

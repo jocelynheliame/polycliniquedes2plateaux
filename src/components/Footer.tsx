@@ -10,18 +10,14 @@ export default function Footer({ activeHref }: { activeHref?: string }) {
         <div className="grid gap-10 border-b border-white/15 p-6 py-14 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-14 lg:py-20">
           <div className="lg:col-span-7">
             <p className="h2" data-split>
-              Une question, un rendez-vous&nbsp;? <span className="text-sage-btn">Nous sommes là, jour et nuit.</span>
+              Une question sur la démo&nbsp;? <span className="text-sage-btn">Parlons de votre projet.</span>
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row" data-reveal>
-              <Link
-                data-magnetic
-                href={clinic.appointmentUrl}
-                className="btn btn-primary"
-              >
-                Prendre rendez-vous
-              </Link>
-              <a data-magnetic href={tel(clinic.phones.main)} className="btn btn-light-outline">
-                Appeler le {clinic.phones.main}
+              <a data-magnetic href={developer.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                Écrire au créateur sur WhatsApp
+              </a>
+              <a data-magnetic href={tel(developer.phone)} className="btn btn-light-outline">
+                Appeler le créateur
               </a>
             </div>
           </div>
@@ -57,36 +53,27 @@ export default function Footer({ activeHref }: { activeHref?: string }) {
           </nav>
 
           <div className="lg:col-span-3">
-            <p className="mb-3 text-[13px] font-bold text-white/60">Coordonnées</p>
+            <p className="mb-3 text-[13px] font-bold text-white/60">Contacter le créateur</p>
             <address className="space-y-1 not-italic text-white/90">
-              <p>{clinic.address.line1}</p>
-              <p>{clinic.address.line2}</p>
-              <p className="pt-3">
-                Urgences :{" "}
-                <a href={tel(clinic.phones.emergency)} className="font-bold underline-offset-4 hover:underline">
-                  {clinic.phones.emergency}
-                </a>
-              </p>
-              <p>
-                Standard :{" "}
-                <a href={tel(clinic.phones.main)} className="underline-offset-4 hover:underline">
-                  {clinic.phones.main}
-                </a>
-              </p>
+              <p>{developer.name}</p>
+              <p><a href={tel(developer.phone)} className="underline-offset-4 hover:underline">{developer.phone}</a></p>
+              <p><a href={`mailto:${developer.email}`} className="break-all underline-offset-4 hover:underline">{developer.email}</a></p>
             </address>
           </div>
 
           <div className="lg:col-span-3">
-            <p className="mb-3 text-[13px] font-bold text-white/60">Suivre la clinique</p>
+            <p className="mb-3 text-[13px] font-bold text-white/60">Suivre Heliame Jocelyn</p>
             <ul>
-              {clinic.social.map((s) => (
+              {developer.social.map((s) => (
                 <li key={s.label}>
-                  <Link
+                  <a
                     href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center hover:underline"
                   >
                     {s.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>

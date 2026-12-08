@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { developer } from "@/content/site";
 
 const fields = ["nom", "email", "telephone", "motif", "message"] as const;
 type Field = (typeof fields)[number];
@@ -24,7 +25,7 @@ export default function ContactForm() {
     const first = fields.find(name => next[name]);
     setStatus(first
       ? "Vérifiez les champs indiqués. Aucun message n’a été envoyé."
-      : "Démonstration uniquement : aucun message n’a été envoyé. Pour prendre contact, utilisez les coordonnées ci-dessus.");
+      : "Démonstration uniquement : aucun message n’a été envoyé. Pour joindre le créateur, utilisez ses coordonnées ci-dessus.");
     if (first) (form.elements.namedItem(first) as HTMLElement).focus();
   }
 
@@ -38,7 +39,7 @@ export default function ContactForm() {
     <form ref={formRef} onSubmit={validate} noValidate aria-label="Formulaire de démonstration" aria-describedby="contact-demo">
       <div id="contact-demo" className="rounded-[20px] border border-brand-deep/30 bg-mint p-5 text-brand-deep">
         <p className="font-bold">Formulaire de démonstration — envoi désactivé.</p>
-        <p className="mt-1 text-[15px]">Pour prendre contact, utilisez les coordonnées ci-dessus.</p>
+        <p className="mt-1 text-[15px]">Pour parler de cette démo, <a href={developer.whatsapp} target="_blank" rel="noopener noreferrer" className="underline">écrivez au créateur sur WhatsApp</a>. N’envoyez aucune information médicale.</p>
       </div>
       <p className="my-6 text-sm text-muted">Les champs sont obligatoires, sauf le téléphone. Pour cet essai, utilisez des informations fictives.</p>
       <div className="grid gap-x-5 gap-y-6 sm:grid-cols-2">

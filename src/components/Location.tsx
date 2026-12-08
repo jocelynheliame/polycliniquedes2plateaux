@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { clinic, tel } from "@/content/site";
+import { clinic, developer, tel } from "@/content/site";
 
 export function ClinicMap() {
   return (
@@ -15,10 +15,8 @@ export function ClinicMap() {
 
 export default function Location() {
   const rows = [
-    { label: "Urgences 24h/24", value: clinic.phones.emergency, href: tel(clinic.phones.emergency), urgent: true },
-    { label: "Standard", value: clinic.phones.main, href: tel(clinic.phones.main) },
-    { label: "Mobile", value: clinic.phones.mobile, href: tel(clinic.phones.mobile) },
-    { label: "E-mail", value: clinic.email, href: `mailto:${clinic.email}` },
+    { label: "Téléphone du créateur", value: developer.phone, href: tel(developer.phone) },
+    { label: "E-mail du créateur", value: developer.email, href: `mailto:${developer.email}` },
     { label: "Horaires", value: clinic.hours },
     { label: "Visites", value: clinic.visitingHours },
   ];
@@ -37,12 +35,12 @@ export default function Location() {
           <dl className="mt-7 divide-y divide-line border-y border-line text-[15px]" data-stagger>
             {rows.map((r) => (
               <div key={r.label} className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-3.5">
-                <dt className={`font-semibold ${r.urgent ? "text-emergency" : ""}`}>{r.label}</dt>
+                <dt className="font-semibold">{r.label}</dt>
                 <dd className="text-right">
                   {r.href ? (
                     <a
                       href={r.href}
-                      className={`break-all underline-offset-4 hover:underline ${r.urgent ? "font-bold text-emergency" : ""}`}
+                      className="break-all underline-offset-4 hover:underline"
                     >
                       {r.value}
                     </a>
@@ -60,7 +58,7 @@ export default function Location() {
               <span className="sr-only"> (nouvel onglet)</span>
             </a>
             <Link href="/contact" className="btn btn-secondary">
-              Nous contacter
+              Contact du créateur
             </Link>
           </div>
         </div>

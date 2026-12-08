@@ -23,13 +23,6 @@ export const clinic = {
     line1: "Bd Latrille, à gauche du carrefour La Farandole",
     line2: "Deux-Plateaux, Cocody, Abidjan",
   },
-  phones: {
-    emergency: "+225 27 22 41 33 34",
-    main: "+225 27 22 41 33 20",
-    mobile: "+225 01 53 11 63 78",
-  },
-  // Adresse telle qu'affichée sur le site officiel (orthographe à confirmer).
-  email: "polyclnique2pltx@groupenovamed.com",
   visitingHours: "Tous les jours de 12h à 20h30",
   payments: ["Espèces (FCFA)", "Cartes bancaires", "Orange Money, MTN MoMo, Moov Money", "Assurances partenaires"],
   mapsUrl:
@@ -38,11 +31,6 @@ export const clinic = {
     "https://maps.google.com/maps?q=Polyclinique%20des%20II%20Plateaux%2C%20Boulevard%20Latrille%2C%20Cocody%2C%20Abidjan&z=16&output=embed",
   appointmentUrl: notBuilt,
   officialSite: "https://polyclinique2plateaux.com/",
-  social: [
-    { label: "Facebook", href: notBuilt },
-    { label: "Instagram", href: notBuilt },
-    { label: "TikTok", href: notBuilt },
-  ],
 } as const;
 
 export const tel = (n: string) => `tel:${n.replace(/\s/g, "")}`;
@@ -136,6 +124,11 @@ export const developer = {
   email: "contact@heliamejocelyn.com",
   phone: "+225 07 57 02 77 58",
   linkedin: "https://www.linkedin.com/in/jocelynheliame/",
+  social: [
+    { label: "Facebook", href: "https://www.facebook.com/heliame.jocelyn.off" },
+    { label: "Instagram", href: "https://www.instagram.com/heliame.jocelyn/" },
+    { label: "TikTok", href: "https://www.tiktok.com/@heliame.jocelyn" },
+  ],
   /** Chemin sous public/, par ex. "/images/developpeur.jpg". Vide : emplacement signalé. */
   photo: "/images/developpeur.webp" as string,
 } as const;
@@ -274,11 +267,11 @@ export const faq = [
   },
   {
     q: "Comment contacter la clinique en cas d'urgence ?",
-    a: "Appelez directement le service des urgences au +225 27 22 41 33 34, numéro disponible 24h/24.",
+    a: "Cette démonstration ne permet pas de joindre les urgences. Consultez les coordonnées sur le site officiel de la clinique.",
   },
   {
     q: "Comment prendre rendez-vous avec un médecin ?",
-    a: "Vous pouvez prendre rendez-vous en ligne via la plateforme de la clinique, ou appeler le standard au +225 27 22 41 33 20.",
+    a: "La réservation n’est pas disponible sur cette démonstration. Pour un vrai rendez-vous, consultez le site officiel de la clinique.",
   },
   {
     q: "Mon assurance est-elle acceptée ?",
